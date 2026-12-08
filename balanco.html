@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block conteudo %}
+<div class="cabecalho"><div><span class="sobretitulo">RELATÓRIO CONTÁBIL</span><h1>Balanço Patrimonial</h1><p>Posição patrimonial calculada pelos lançamentos.</p></div></div>
+<section class="painel"><h2>Ativo</h2><p>Ativo Circulante <b class="direita">R$ {{ "%.2f"|format(t.ativo_c)|replace(".",",") }}</b></p><p>Ativo Não Circulante <b class="direita">R$ {{ "%.2f"|format(t.ativo_nc)|replace(".",",") }}</b></p><p class="total">Total do Ativo <b class="direita">R$ {{ "%.2f"|format(t.ativo)|replace(".",",") }}</b></p>
+<h2>Passivo</h2><p>Passivo Circulante <b class="direita">R$ {{ "%.2f"|format(t.passivo_c)|replace(".",",") }}</b></p><p>Passivo Não Circulante <b class="direita">R$ {{ "%.2f"|format(t.passivo_nc)|replace(".",",") }}</b></p><p class="total">Total do Passivo <b class="direita">R$ {{ "%.2f"|format(t.passivo)|replace(".",",") }}</b></p>
+<h2>Patrimônio Líquido</h2><p>Contas do Patrimônio Líquido + resultado <b class="direita">R$ {{ "%.2f"|format(t.pl)|replace(".",",") }}</b></p><p class="total">Passivo + PL <b class="direita">R$ {{ "%.2f"|format(t.passivo+t.pl)|replace(".",",") }}</b></p>
+<div class="alerta {{'sucesso' if (t.ativo-(t.passivo+t.pl))|abs < 0.01 else 'erro'}}">Equação patrimonial: Ativo = Passivo + Patrimônio Líquido. Diferença: R$ {{ "%.2f"|format(t.ativo-(t.passivo+t.pl))|replace(".",",") }}</div>
+</section>{% endblock %}

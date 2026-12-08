@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block conteudo %}
+<div class="apresentacao">
+
+  <span>NEXUS TECH APRESENTA</span>
+
+  <h2>ContaFácil</h2>
+
+  <p>Simplifique sua gestão contábil e financeira.</p>
+
+</div>
+<div class="cabecalho"><div><span class="sobretitulo">VISÃO GERAL</span><h1>Dashboard patrimonial</h1><p>Acompanhe a situação financeira da sua empresa.</p></div><a class="botao" href="/lancamentos">+ Novo lançamento</a></div>
+<p>Bem-vindo ao ContaFácil! Sua gestão financeira mais simples e organizada.</p>
+<div class="cartoes">
+  <div class="cartao"><span>Ativo total</span><strong>R$ {{ "%.2f"|format(t.ativo)|replace(".",",") }}</strong><small>Bens e direitos</small></div>
+  <div class="cartao"><span>Passivo total</span><strong>R$ {{ "%.2f"|format(t.passivo)|replace(".",",") }}</strong><small>Obrigações</small></div>
+  <div class="cartao"><span>Patrimônio líquido</span><strong>R$ {{ "%.2f"|format(t.pl)|replace(".",",") }}</strong><small>Inclui resultado do período</small></div>
+  <div class="cartao"><span>Caixa + bancos</span><strong>R$ {{ "%.2f"|format(t.caixa_bancos)|replace(".",",") }}</strong><small>Disponibilidades</small></div>
+</div>
+<div class="duas-colunas">
+  <section class="painel"><h2>Resultado do período</h2><div class="resultado {{'positivo' if t.resultado >= 0 else 'negativo'}}">{{ "Lucro" if t.resultado >= 0 else "Prejuízo" }}: R$ {{ "%.2f"|format(t.resultado|abs)|replace(".",",") }}</div><p>Receitas menos custos e despesas registrados.</p></section>
+  <section class="painel"><h2>Indicadores financeiros</h2><p><b>Liquidez corrente:</b> {{ "%.2f"|format(t.liquidez) if t.liquidez is not none else "Não calculável (sem passivo circulante)" }}</p><p><b>Endividamento geral:</b> {{ "%.2f"|format(t.endividamento) }}%</p></section>
+</div>
+<div class="aviso"><b>Importante:</b> os relatórios são calculados a partir dos lançamentos registrados. Comece conferindo o plano de contas e depois registre as movimentações.</div>
+{% endblock %}

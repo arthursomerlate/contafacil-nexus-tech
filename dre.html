@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block conteudo %}
+<div class="cabecalho"><div><span class="sobretitulo">RELATÓRIO DE RESULTADO</span><h1>Demonstração do Resultado (DRE)</h1><p>Apuração acumulada dos lançamentos cadastrados.</p></div></div>
+<section class="painel"><p>Receita de vendas <b class="direita">R$ {{ "%.2f"|format(t.receita)|replace(".",",") }}</b></p><p>(−) Custos e despesas <b class="direita">R$ {{ "%.2f"|format(t.despesas)|replace(".",",") }}</b></p><p class="total">Resultado líquido <b class="direita">R$ {{ "%.2f"|format(t.resultado)|replace(".",",") }}</b></p><div class="resultado {{'positivo' if t.resultado >= 0 else 'negativo'}}">{{"Lucro" if t.resultado >= 0 else "Prejuízo"}} apurado</div></section>
+{% endblock %}

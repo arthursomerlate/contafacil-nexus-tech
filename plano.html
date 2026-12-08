@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block conteudo %}
+<div class="cabecalho"><div><span class="sobretitulo">ESTRUTURA CONTÁBIL</span><h1>Plano de contas</h1><p>Contas iniciais previstas no projeto Shark TADS 2.0.</p></div></div>
+<section class="painel"><div class="tabela-wrap"><table><thead><tr><th>Código</th><th>Conta</th><th>Grupo</th><th>Subgrupo</th><th>Natureza</th></tr></thead><tbody>{% for c in contas %}<tr><td>{{c.codigo}}</td><td>{{c.nome}}</td><td>{{c.grupo}}</td><td>{{c.subgrupo|replace("_"," ")}}</td><td>{{"Devedora" if c.natureza=="D" else "Credora"}}</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nexus Tech | Gestão Contábil</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topo">
+  <div class="marca"><span class="simbolo">N</span><div><strong>Nexus Tech</strong><small>Gestão contábil e financeira</small></div></div>
+  <nav>
+    <a class="{{'ativo' if pagina=='inicio' else ''}}" href="/">Início</a>
+    <a class="{{'ativo' if pagina=='lancamentos' else ''}}" href="/lancamentos">Lançamentos</a>
+    <a class="{{'ativo' if pagina=='plano' else ''}}" href="/plano">Plano de contas</a>
+    <a class="{{'ativo' if pagina=='razao' else ''}}" href="/razao">Razão</a>
+    <a class="{{'ativo' if pagina=='balanco' else ''}}" href="/balanco">Balanço</a>
+    <a class="{{'ativo' if pagina=='dre' else ''}}" href="/dre">DRE</a>
+  </nav>
+</header>
+<main class="conteudo">
+  {% with mensagens = get_flashed_messages(with_categories=true) %}
+    {% if mensagens %}{% for tipo,msg in mensagens %}<div class="alerta {{tipo}}">{{msg}}</div>{% endfor %}{% endif %}
+  {% endwith %}
+  {% block conteudo %}{% endblock %}
+</main>
+<footer>Nexus Tech · Projeto acadêmico Shark TADS 2.0</footer>
+</body>
+</html>

@@ -1,0 +1,114 @@
+{% extends "base.html" %}{% block conteudo %}
+<div class="cabecalho"><div><span class="sobretitulo">MOVIMENTAÇÕES</span><h1>Novo lançamento</h1><p>Todo lançamento gera um débito e um crédito de mesmo valor.</p></div></div>
+<section class="painel">
+<form method="post" class="formulario">
+  <label>Data<input type="date" name="data" value="{{hoje}}" required></label>
+  <label class="largo">Histórico<input name="historico" placeholder="Ex.: Venda de mercadorias à vista" required></label>
+  <label>Valor (R$)<input name="valor" type="number" min="0.01" step="0.01" placeholder="0,00" required></label>
+  <label>Conta debitada<select name="debito" required>{% for c in contas %}<option value="{{c.id}}">{{c.codigo}} - {{c.nome}}</option>{% endfor %}</select></label>
+  <label>Conta creditada<select name="credito" required>{% for c in contas %}<option value="{{c.id}}">{{c.codigo}} - {{c.nome}}</option>{% endfor %}</select></label>
+  <div class="largo"><button class="botao" type="submit">Registrar lançamento</button></div>
+</form>
+</section>
+<section class="painel"><h2>Histórico de lançamentos</h2><div class="tabela-wrap"><table><thead><tr><th>Data</th><th>Histórico</th><th>Débito</th><th>Crédito</th><th>Valor</th></tr></thead><tbody>
+{% for l in historico %}<tr><td>{{l.data}}</td><td>{{l.historico}}</td><td>{{l.conta_debito}}</td><td>{{l.conta_credito}}</td><td>R$ {{ "%.2f"|format(l.valor)|replace(".",",") }}</td></tr>{% else %}<tr><td colspan="5" class="vazio">Nenhum lançamento cadastrado.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}
+/* FORMULARIO DE LANCAMENTOS */
+
+.formulario {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  padding: 10px;
+}
+
+.formulario label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  color: #17365d;
+  font-weight: 600;
+}
+
+.formulario .largo {
+  grid-column: 1 / -1;
+}
+
+.formulario input,
+.formulario select {
+  width: 100%;
+  min-height: 45px;
+  background: #fff;
+  border: 1px solid #d8e1eb;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 14px;
+}
+
+.formulario input:focus,
+.formulario select:focus {
+  outline: none;
+  border-color: #27966f;
+  box-shadow: 0 0 0 3px #27966f20;
+}
+
+.formulario .botao {
+  min-height: 45px;
+  padding: 12px 22px;
+  font-weight: bold;
+}
+
+/* TABELAS */
+
+.tabela-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 9px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+thead {
+  background: #17365d;
+  color: white;
+}
+
+th {
+  padding: 15px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+td {
+  padding: 14px 15px;
+  border-bottom: 1px solid #e8edf3;
+}
+
+tbody tr:nth-child(even) {
+  background: #f5f8fc;
+}
+
+tbody tr:hover {
+  background: #eaf4f0;
+}
+
+.vazio {
+  text-align: center;
+  color: #718096;
+  padding: 25px;
+}
+
+@media (max-width: 650px) {
+  .formulario {
+    grid-template-columns: 1fr;
+  }
+
+  .formulario .largo {
+    grid-column: auto;
+  }
+}

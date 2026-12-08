@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block conteudo %}
+<div class="cabecalho"><div><span class="sobretitulo">CONSULTA CONTÁBIL</span><h1>Razão por conta</h1><p>Movimentações cronológicas e saldo acumulado.</p></div></div>
+<section class="painel"><form method="get" class="linha-form"><label>Selecione a conta<select name="conta" onchange="this.form.submit()">{% for c in contas %}<option value="{{c.id}}" {% if conta and c.id==conta.id %}selected{% endif %}>{{c.codigo}} - {{c.nome}}</option>{% endfor %}</select></label></form>
+{% if conta %}<h2>{{conta.codigo}} · {{conta.nome}}</h2><div class="tabela-wrap"><table><thead><tr><th>Data</th><th>Histórico</th><th>Débito</th><th>Crédito</th><th>Saldo</th></tr></thead><tbody>
+{% for m in movimentos %}<tr><td>{{m.data}}</td><td>{{m.historico}}</td><td>{{"R$ %.2f"|format(m.valor) if m.tipo=="D" else "—"}}</td><td>{{"R$ %.2f"|format(m.valor) if m.tipo=="C" else "—"}}</td><td>R$ {{ "%.2f"|format(m.saldo) }}</td></tr>{% else %}<tr><td colspan="5" class="vazio">Sem movimentações para esta conta.</td></tr>{% endfor %}
+</tbody></table></div>{% endif %}</section>
+{% endblock %}
