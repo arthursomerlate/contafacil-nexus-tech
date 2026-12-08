@@ -115,7 +115,7 @@ def lancamentos():
                 valor = round(float(request.form.get("valor", "0").replace(",", ".")), 2)
                 debito = int(request.form["debito"])
                 credito = int(request.form["credito"])
-                if not historico or valor <= 0:
+                if not historico or valor <= 0 or debito == credito:
                     raise ValueError
                 else:
                     cur = db.execute(
